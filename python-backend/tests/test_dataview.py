@@ -93,7 +93,7 @@ def test_and_or_not_groups():
 def test_field_condition_evaluates():
     note = {**NOTE, "fm": {"project": "Obsidian快读", "优先级": ["高", "中"], "备注": None}}
     assert conditions.evaluate({"type": "field", "name": "project", "op": "contains",
-                                "value": "工作台"}, note)
+                                "value": "快读"}, note)
     assert conditions.evaluate({"type": "field", "name": "优先级", "op": "equals",
                                 "value": "高"}, note)
     assert conditions.evaluate({"type": "field", "name": "备注", "op": "exists"}, note) is False
