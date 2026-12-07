@@ -1,0 +1,32 @@
+# 运行时依赖（Phase 4 链接收藏管线）
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+pydantic>=2.7,<3.0
+certifi>=2025.1
+
+# 轻依赖（YouTube 抽取 / LLM JSON 修复链）
+yt-dlp>=2026.1
+youtube-transcript-api>=1.0
+json-repair>=0.30
+
+# 重依赖（Phase 4b 已安装并验证）
+#   playwright：小红书 B2 渲染兜底。
+#   版本锁定 1.64.1 —— 与用户级 chromium-1248 缓存匹配（升级需 playwright install 新 build）。
+playwright==1.64.1
+#   OCR：图片文字识别（离线，中文强）
+rapidocr-onnxruntime>=1.4
+#   ASR：抖音/YouTube 音频转写。
+#   av 必须锁 15.1.0：faster-whisper 开放约束会拉 av 19.x，签名变更直接崩溃。
+faster-whisper>=1.0
+av==15.1.0
+#   图片处理（OCR 测试图生成等）
+pillow>=10
+
+# Phase 5 知识归纳：文件解析 / multipart 上传
+python-docx>=1.1
+pypdf>=5.0
+python-multipart>=0.0.9
+
+# 测试依赖
+pytest>=8
+httpx>=0.27

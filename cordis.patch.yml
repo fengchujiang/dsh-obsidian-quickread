@@ -1,0 +1,8 @@
+# dsh bundle patch: 把本插件作为 loader 条目插进 profile 的组合树。
+# 宿主半边（lib/index.js）靠这一行被加载；没有它，dsh.client 不会被扫描，
+# 浏览器半边也就永远不会下发到页面。
+# 注意：安装由 `dsh plugin --profile desktop add file:<本目录>` 自动并入
+# profile 的 cordis.patch.yml，请勿手工编辑 profile 里的条目（重复 id 会崩 loader）。
+- insert:
+    - id: obsidian-quickread
+      name: 'obsidian-quickread'

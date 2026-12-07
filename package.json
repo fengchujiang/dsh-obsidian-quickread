@@ -1,0 +1,60 @@
+{
+  "name": "obsidian-quickread",
+  "version": "0.21.1",
+  "private": true,
+  "description": "Obsidian QuickRead - a one-page knowledge workbench for DeepSeek Harness: turns links collected from six platforms into AI-structured Obsidian notes, synthesises mixed sources into knowledge topics with mind maps, and ships Dataview queries, a pomodoro timer and clock/weather. The host half supervises a Python FastAPI backend as a managed subprocess.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "scripts",
+    "python-backend",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "icon-180.png"
+  ],
+  "scripts": {
+    "build": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1",
+    "smoke": "node scripts/smoke.cjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "obsidian",
+    "knowledge-base",
+    "pkm"
+  ],
+  "homepage": "https://github.com/fengchujiang/dsh-obsidian-quickread#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fengchujiang/dsh-obsidian-quickread.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fengchujiang/dsh-obsidian-quickread/issues"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "devDependencies": {
+    "@esbuild/win32-x64": "0.28.2",
+    "esbuild": "*"
+  }
+}

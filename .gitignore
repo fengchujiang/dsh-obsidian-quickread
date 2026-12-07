@@ -1,0 +1,102 @@
+# Obsidian QuickRead · .gitignore
+# 原则：只提交「源码 + 文档 + 构建脚本」，排除运行时产物、依赖、密钥与临时文件。
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.installed.cfg
+MANIFEST
+
+# 虚拟环境（依赖不入库，由 scripts/install.ps1 重建）
+.venv/
+venv/
+.python-version
+python-backend/.tmp-pip/
+python-backend/.get-pip.py
+python-backend/pkw_*.txt
+python-backend/pkw_*.bat
+
+# 测试与类型检查缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+pytest-of-*/
+**/pytest-of-*/
+**/tmpx*
+**/tmp[0-9a-z]*/
+
+# ---------- Node / 前端 ----------
+node_modules/
+pnpm-debug.log*
+.npm/
+# 拼接中间件，每次构建重新生成；lib/index.js 与 lib/client.js 是插件入口，必须入库
+lib/client.body.js
+
+# ---------- 运行时数据（数据库 / 令牌 / 临时文件）----------
+python-backend/data/
+python-backend/*.db
+python-backend/*.db-shm
+python-backend/*.db-wal
+*.sqlite
+*.sqlite3
+# 后端导出的桥配置（含本机 Obsidian vault 绝对路径，由后端自动重建）
+scripts/config.json
+runtime.json
+**/runtime.json
+**/*storage_state*.json
+scripts/bridge_launch.log
+scripts/bridge_watchdog.log
+*.log
+logs/
+tmp/
+
+# ---------- 密钥与凭证 ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+credentials.yaml
+secrets.json
+*secret*.json
+*credential*.json
+
+# ---------- 编辑器 / 操作系统 ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 临时诊断产物 ----------
+scripts/_diag_*.py
+scripts/_verify_*.py
+scripts/_shots/
+scripts/_tmp_*
+pkw_spawn_*.bat
+pkw_launch*.ps1
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ---------- 第三方 vendor（独立克隆，不入库）----------
+python-backend/vendor/*
+!python-backend/vendor/.gitkeep
+
+# ---------- 打包产物 ----------
+*.zip
+*.7z
+*.tar.gz
+*.tgz
